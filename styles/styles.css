@@ -388,3 +388,44 @@ main .section.checkpoint strong { color: var(--check-green); }
 main ul { padding-left: 24px; }
 footer { background: #fff; color: #6e6e6e; border-top: 1px solid #e1e1e1; font-size: 13px; }
 footer .footer > div { max-width: 820px; }
+/* ===== Prompt "done" state — paste at the bottom of styles/styles.css (after the earlier lab-guide CSS) ===== */
+main .section.prompt > div { position: relative; transition: background-color .3s ease, border-color .3s ease; }
+main .section.prompt p,
+main .section.prompt pre code { transition: background-color .3s ease, color .3s ease; }
+
+/* completed prompt: green accent + soft green tint */
+main .section.prompt.done > div { background: var(--check-bg); border-left-color: var(--check-green); }
+main .section.prompt.done p { background: #d6efe3; color: var(--check-green); }
+main .section.prompt.done pre code { color: #5b6b63; }
+main .section.prompt.done p::after { content: ' · Copied'; font-weight: 600; }
+
+/* copied buttons turn green too when the prompt is done */
+main .section.prompt.done .copy-button { border-color: var(--check-green); color: var(--check-green); }
+main .section.prompt.done .copy-button:hover,
+main .section.prompt.done .copy-button:focus-visible { background: var(--check-green); color: #fff; }
+main .section.prompt.done .copy-button.copied { background: var(--check-green); color: #fff; }
+
+/* check badge (sits in the label bar, right side) */
+.done-badge { display: none; position: absolute; top: 5px; right: 12px; width: 24px; height: 24px; padding: 3px; border: 0; border-radius: 50%; background: var(--check-green); color: #fff; cursor: pointer; line-height: 0; box-shadow: 0 0 0 0 rgb(18 128 92 / 45%); }
+.done-badge svg { width: 100%; height: 100%; }
+main .section.prompt.done .done-badge { display: block; }
+.done-badge:hover, .done-badge:focus-visible { background: #0e6a4d; }
+
+/* pop-out animation when first copied */
+.done-badge.pop { animation: badge-pop .55s cubic-bezier(.34, 1.56, .64, 1), badge-ring .8s ease-out; }
+
+@keyframes badge-pop {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  60% { transform: scale(1.7) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+@keyframes badge-ring {
+  0% { box-shadow: 0 0 0 0 rgb(18 128 92 / 55%); }
+  100% { box-shadow: 0 0 0 16px rgb(18 128 92 / 0%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done-badge.pop { animation: none; }
+  main .section.prompt > div, main .section.prompt p, main .section.prompt pre code { transition: none; }
+}
