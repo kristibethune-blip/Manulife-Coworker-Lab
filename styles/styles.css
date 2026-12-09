@@ -325,28 +325,28 @@ main .section.highlight {
 }
 
 /* ==================================================================
-   LAB GUIDE THEME (everything below this line is custom)
+   LAB GUIDE THEME (light version)
    ================================================================== */
 
-/* ===== CX Enterprise Coworker dark theme — Lab Guide ===== */
+/* ===== CX Enterprise Coworker light theme — Lab Guide ===== */
 
 :root {
-  --background-color: #111;
-  --light-color: #1b1b1b;
-  --text-color: #f2f2f2;
+  --background-color: #fff;
+  --light-color: #f6f6f8;
+  --text-color: #1a1a1a;
   --muted-color: #9a9a9a;
-  --link-color: #7d9bff;
-  --link-hover-color: #a9bcff;
+  --link-color: #3b63fb;
+  --link-hover-color: #1d3ecf;
   --body-font-family: 'Adobe Clean', 'Source Sans 3', 'Source Sans Pro', roboto, arial, sans-serif;
   --heading-font-family: 'Adobe Clean', 'Source Sans 3', 'Source Sans Pro', arial, sans-serif;
   --body-font-size-m: 16px;
   --adobe-red: #eb1000;
-  --chip-bg: #3a1010;
+  --chip-bg: #fdecea;
   --chip-border: #e8483a;
-  --chip-text: #ff8a7d;
+  --chip-text: #c4291c;
   --accent-blue: #3b63fb;
   --check-green: #2fd18b;
-  --line: #2e2e2e;
+  --line: #e1e1e1;
 }
 
 body { font-family: var(--body-font-family); background-color: var(--background-color); color: var(--text-color); }
@@ -363,17 +363,17 @@ main > .section > div { max-width: 860px; }
 main > .section { padding: 0; margin: 0; }
 main > .section > div { padding-top: 12px; padding-bottom: 12px; }
 
-main h1, main h2, main h3 { font-family: var(--heading-font-family); font-weight: 800; line-height: 1.15; color: #fff; }
+main h1, main h2, main h3 { font-family: var(--heading-font-family); font-weight: 800; line-height: 1.15; color: #000; }
 main h1 { font-size: 46px; margin: 0 0 12px; }
 main h2 { font-size: 30px; margin: 28px 0 0; padding-top: 28px; border-top: 1px solid var(--line); }
 main h3 { font-size: 18px; margin: 16px 0 8px; }
 main em { font-style: normal; font-size: 13px; color: var(--muted-color); }
-main strong { color: #fff; }
-main p { color: #dcdcdc; }
+main strong { color: #000; }
+main p { color: #333; }
 
 /* ---- intro: centred, with the red glow ---- */
 main .section.intro {
-  background: radial-gradient(ellipse 55% 100% at 50% 0%, rgb(150 32 12 / 60%), rgb(17 17 17 / 0%) 72%);
+  background: radial-gradient(ellipse 55% 100% at 50% 0%, rgb(235 16 0 / 14%), rgb(255 255 255 / 0%) 72%);
 }
 
 main .section.intro > div { text-align: center; padding-top: 64px; padding-bottom: 24px; }
@@ -386,9 +386,9 @@ main .section.intro p:first-child {
 
 /* ---- "How to write a good prompt" table ---- */
 main .columns.prompt-table { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0; }
-main .columns.prompt-table > div { display: grid; grid-template-columns: 200px 1fr; border-top: 1px solid var(--line); background: #171717; }
+main .columns.prompt-table > div { display: grid; grid-template-columns: 200px 1fr; border-top: 1px solid var(--line); background: #fff; }
 main .columns.prompt-table > div:first-child { background: linear-gradient(90deg, #2a1040, #6a1b9a); border-top: 0; font-weight: 700; color: #fff; }
-main .columns.prompt-table > div:nth-child(even):not(:first-child) { background: #1d1d1d; }
+main .columns.prompt-table > div:nth-child(even):not(:first-child) { background: #f6f6f8; }
 main .columns.prompt-table > div > div { padding: 10px 16px; }
 main .columns.prompt-table > div > div:first-child { font-weight: 700; border-right: 1px solid var(--line); }
 main .columns.prompt-table > div:first-child > div:first-child { border-right-color: rgb(255 255 255 / 20%); }
@@ -399,14 +399,14 @@ main .section.prompt > div {
   position: relative; margin: 12px auto; padding: 0; border-radius: 20px; overflow: hidden;
   background: linear-gradient(135deg, #1c1026 0%, #38135a 55%, #5b1a7c 100%);
   border: 1px solid rgb(255 255 255 / 14%);
-  box-shadow: 0 0 36px rgb(110 30 160 / 35%);
+  box-shadow: 0 8px 28px rgb(110 30 160 / 22%);
   transition: background .35s ease, box-shadow .35s ease, border-color .35s ease;
 }
 
 /* "Prompt N" label as a red dashed chip */
 main .section.prompt p {
   display: inline-block; margin: 14px 0 0 18px; padding: 3px 12px; border-radius: 999px;
-  background: var(--chip-bg); border: 1px dashed var(--chip-border); color: var(--chip-text);
+  background: #3a1010; border: 1px dashed #e8483a; color: #ff8a7d;
   font-size: 13px; font-weight: 700; transition: background .3s ease, color .3s ease, border-color .3s ease;
 }
 
@@ -429,7 +429,7 @@ main .section.prompt pre code {
 /* ---- done state: box turns green ---- */
 main .section.prompt.done > div {
   background: linear-gradient(135deg, #0d1f19 0%, #0f3b2c 55%, #14573f 100%);
-  border-color: rgb(47 209 139 / 45%); box-shadow: 0 0 36px rgb(47 209 139 / 22%);
+  border-color: rgb(47 209 139 / 45%); box-shadow: 0 8px 28px rgb(18 128 92 / 22%);
 }
 
 main .section.prompt.done p { background: #0f3a2a; border-color: var(--check-green); color: #5ee6a8; }
@@ -468,17 +468,18 @@ main .section.prompt.done .copy-button { top: 48px; }
 /* ---- notes + checkpoints ---- */
 main .section.note p { font-size: 13px; color: var(--muted-color); margin: 4px 0; }
 main .section.checkpoint > div {
-  background: rgb(47 209 139 / 10%); border: 1px solid rgb(47 209 139 / 30%); border-left: 5px solid var(--check-green);
+  background: #eef8f3; border: 1px solid #bfe6d4; border-left: 5px solid #12805c;
   border-radius: 12px; padding: 12px 18px; margin: 12px auto;
 }
 
-main .section.checkpoint p { margin: 0; font-size: 14px; color: #d7f5e7; }
-main .section.checkpoint strong { color: var(--check-green); }
+main .section.checkpoint p { margin: 0; font-size: 14px; color: #0b4d38; }
+main .section.checkpoint strong { color: #12805c; }
 
 main ul { padding-left: 24px; }
-main li { color: #dcdcdc; margin-bottom: 6px; }
+main li { color: #333; margin-bottom: 6px; }
 
 /* ---- footer ---- */
 footer { background: var(--background-color); color: var(--muted-color); border-top: 1px solid var(--line); font-size: 13px; }
 footer .footer > div { max-width: 860px; }
 footer p { color: var(--muted-color); }
+
