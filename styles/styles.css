@@ -323,95 +323,130 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
-/* ===== Adobe CX Coworker Lab Guide theme — paste at the bottom of styles/styles.css ===== */
+
+/* ==================================================================
+   LAB GUIDE THEME (everything below this line is custom)
+   ================================================================== */
+
+/* ===== CX Enterprise Coworker dark theme — Lab Guide ===== */
+
 :root {
-  --background-color: #fff;
-  --light-color: #f5f5f5;
-  --text-color: #2c2c2c;
-  --link-color: #eb1000;
-  --link-hover-color: #b80c00;
-  --body-font-family: 'Source Sans 3', 'Source Sans Pro', 'Adobe Clean', roboto, arial, sans-serif;
-  --heading-font-family: 'Adobe Clean Black', 'Source Sans 3', 'Source Sans Pro', arial, sans-serif;
+  --background-color: #111;
+  --light-color: #1b1b1b;
+  --text-color: #f2f2f2;
+  --muted-color: #9a9a9a;
+  --link-color: #7d9bff;
+  --link-hover-color: #a9bcff;
+  --body-font-family: 'Adobe Clean', 'Source Sans 3', 'Source Sans Pro', roboto, arial, sans-serif;
+  --heading-font-family: 'Adobe Clean', 'Source Sans 3', 'Source Sans Pro', arial, sans-serif;
   --body-font-size-m: 16px;
   --adobe-red: #eb1000;
-  --check-green: #12805c;
-  --check-bg: #eef8f3;
+  --chip-bg: #3a1010;
+  --chip-border: #e8483a;
+  --chip-text: #ff8a7d;
+  --accent-blue: #3b63fb;
+  --check-green: #2fd18b;
+  --line: #2e2e2e;
 }
 
-body { font-family: var(--body-font-family); }
+body { font-family: var(--body-font-family); background-color: var(--background-color); color: var(--text-color); }
+main a:any-link { color: var(--link-color); }
+main a:hover { color: var(--link-hover-color); }
 
-/* header */
-header nav { max-width: 900px; }
+/* ---- header: white bar like the Coworker site ---- */
+header .nav-wrapper { background: #fff; border-bottom: 1px solid #e1e1e1; }
 header nav a:any-link { color: var(--adobe-red); font-weight: 800; font-size: 28px; text-decoration: none; }
-header .nav-wrapper { border-bottom: 1px solid #e1e1e1; background: #fff; }
-header nav .nav-sections p { color: #6e6e6e; margin: 0; font-size: 14px; }
+header nav .nav-sections p { color: #444; margin: 0; font-size: 15px; font-weight: 600; }
 
-/* page width like a document */
-main > .section > div { max-width: 820px; }
-main .section { padding: 0; margin: 0; }
-main .section > div { padding-top: 12px; padding-bottom: 12px; }
+/* ---- page width + spacing ---- */
+main > .section > div { max-width: 860px; }
+main > .section { padding: 0; margin: 0; }
+main > .section > div { padding-top: 12px; padding-bottom: 12px; }
 
-main h1, main h2, main h3 { font-family: var(--heading-font-family); font-weight: 800; line-height: 1.15; color: #000; }
-main h1 { font-size: 44px; margin: 0 0 8px; }
-main h2 { font-size: 30px; margin: 24px 0 0; padding-top: 24px; border-top: 1px solid #e1e1e1; }
+main h1, main h2, main h3 { font-family: var(--heading-font-family); font-weight: 800; line-height: 1.15; color: #fff; }
+main h1 { font-size: 46px; margin: 0 0 12px; }
+main h2 { font-size: 30px; margin: 28px 0 0; padding-top: 28px; border-top: 1px solid var(--line); }
 main h3 { font-size: 18px; margin: 16px 0 8px; }
-main em { font-style: normal; font-size: 13px; color: #6e6e6e; }
+main em { font-style: normal; font-size: 13px; color: var(--muted-color); }
+main strong { color: #fff; }
+main p { color: #dcdcdc; }
 
-/* intro */
-main .section.intro p:first-child { color: var(--adobe-red); font-weight: 700; font-size: 14px; letter-spacing: .02em; margin: 24px 0 4px; }
+/* ---- intro: centred, with the red glow ---- */
+main .section.intro {
+  background: radial-gradient(ellipse 55% 100% at 50% 0%, rgb(150 32 12 / 60%), rgb(17 17 17 / 0%) 72%);
+}
 
-/* good-prompt table */
-main .columns.prompt-table > div { display: grid; grid-template-columns: 200px 1fr; gap: 0; border: 1px solid #d5d5d5; border-top: 0; }
-main .columns.prompt-table > div:first-child { background: #000; color: #fff; border-color: #000; border-top: 1px solid #000; font-weight: 700; }
-main .columns.prompt-table > div:nth-child(even):not(:first-child) { background: var(--light-color); }
-main .columns.prompt-table > div > div { padding: 8px 14px; }
-main .columns.prompt-table > div > div:first-child { font-weight: 700; border-right: 1px solid #d5d5d5; }
-main .columns.prompt-table p { margin: 0; font-size: 15px; }
+main .section.intro > div { text-align: center; padding-top: 64px; padding-bottom: 24px; }
 
-/* prompt boxes */
-main .section.prompt > div { background: var(--light-color); border-left: 5px solid var(--adobe-red); padding: 0; margin: 8px auto; }
-main .section.prompt p { margin: 0; padding: 8px 16px; background: #e9e9e9; color: var(--adobe-red); font-weight: 700; font-size: 13px; }
-main .section.prompt pre { position: relative; margin: 0; padding: 16px 110px 16px 16px; background: transparent; white-space: pre-wrap; overflow-x: visible; }
-main .section.prompt pre code { font-family: 'Source Code Pro', Menlo, Consolas, monospace; font-size: 14px; line-height: 1.7; color: #2c2c2c; background: transparent; padding: 0; white-space: pre-wrap; }
+main .section.intro p:first-child {
+  display: inline-block; margin: 0 0 16px; padding: 4px 14px; border-radius: 999px;
+  background: var(--chip-bg); border: 1px dashed var(--chip-border); color: var(--chip-text);
+  font-weight: 700; font-size: 12px; letter-spacing: .06em;
+}
+
+/* ---- "How to write a good prompt" table ---- */
+main .columns.prompt-table { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 8px 0; }
+main .columns.prompt-table > div { display: grid; grid-template-columns: 200px 1fr; border-top: 1px solid var(--line); background: #171717; }
+main .columns.prompt-table > div:first-child { background: linear-gradient(90deg, #2a1040, #6a1b9a); border-top: 0; font-weight: 700; color: #fff; }
+main .columns.prompt-table > div:nth-child(even):not(:first-child) { background: #1d1d1d; }
+main .columns.prompt-table > div > div { padding: 10px 16px; }
+main .columns.prompt-table > div > div:first-child { font-weight: 700; border-right: 1px solid var(--line); }
+main .columns.prompt-table > div:first-child > div:first-child { border-right-color: rgb(255 255 255 / 20%); }
+main .columns.prompt-table p { margin: 0; font-size: 15px; color: inherit; }
+
+/* ---- prompt boxes: the purple Coworker input look ---- */
+main .section.prompt > div {
+  position: relative; margin: 12px auto; padding: 0; border-radius: 20px; overflow: hidden;
+  background: linear-gradient(135deg, #1c1026 0%, #38135a 55%, #5b1a7c 100%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  box-shadow: 0 0 36px rgb(110 30 160 / 35%);
+  transition: background .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+
+/* "Prompt N" label as a red dashed chip */
+main .section.prompt p {
+  display: inline-block; margin: 14px 0 0 18px; padding: 3px 12px; border-radius: 999px;
+  background: var(--chip-bg); border: 1px dashed var(--chip-border); color: var(--chip-text);
+  font-size: 13px; font-weight: 700; transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+main .section.prompt pre { position: relative; margin: 0; padding: 12px 120px 20px 18px; background: transparent; white-space: pre-wrap; overflow-x: visible; }
+main .section.prompt pre code {
+  font-family: 'Source Code Pro', Menlo, Consolas, monospace; font-size: 14px; line-height: 1.7;
+  color: #f4eefa; background: transparent; padding: 0; white-space: pre-wrap; transition: color .3s ease;
+}
 
 /* copy button */
-.copy-button { position: absolute; top: 10px; right: 12px; padding: 6px 16px; border: 2px solid var(--adobe-red); border-radius: 18px; background: #fff; color: var(--adobe-red); font: 700 13px/1 var(--body-font-family); cursor: pointer; }
-.copy-button:hover, .copy-button:focus-visible { background: var(--adobe-red); color: #fff; }
-.copy-button.copied { background: var(--check-green); border-color: var(--check-green); color: #fff; }
+.copy-button {
+  position: absolute; top: 12px; right: 16px; padding: 7px 16px; border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px; background: rgb(255 255 255 / 12%); color: #fff;
+  font: 700 13px/1 var(--body-font-family); cursor: pointer; backdrop-filter: blur(4px);
+}
 
-/* small notes + checkpoints */
-main .section.note p { font-size: 13px; color: #6e6e6e; margin: 4px 0; }
-main .section.checkpoint > div { background: var(--check-bg); border-left: 5px solid var(--check-green); padding: 10px 16px; margin: 12px auto; }
-main .section.checkpoint p { margin: 0; font-size: 14px; }
-main .section.checkpoint strong { color: var(--check-green); }
+.copy-button:hover, .copy-button:focus-visible { background: #fff; color: #1c1026; }
+.copy-button.copied { background: var(--check-green); border-color: var(--check-green); color: #06281c; }
 
-main ul { padding-left: 24px; }
-footer { background: #fff; color: #6e6e6e; border-top: 1px solid #e1e1e1; font-size: 13px; }
-footer .footer > div { max-width: 820px; }
-/* ===== Prompt "done" state — paste at the bottom of styles/styles.css (after the earlier lab-guide CSS) ===== */
-main .section.prompt > div { position: relative; transition: background-color .3s ease, border-color .3s ease; }
-main .section.prompt p,
-main .section.prompt pre code { transition: background-color .3s ease, color .3s ease; }
+/* ---- done state: box turns green ---- */
+main .section.prompt.done > div {
+  background: linear-gradient(135deg, #0d1f19 0%, #0f3b2c 55%, #14573f 100%);
+  border-color: rgb(47 209 139 / 45%); box-shadow: 0 0 36px rgb(47 209 139 / 22%);
+}
 
-/* completed prompt: green accent + soft green tint */
-main .section.prompt.done > div { background: var(--check-bg); border-left-color: var(--check-green); }
-main .section.prompt.done p { background: #d6efe3; color: var(--check-green); }
-main .section.prompt.done pre code { color: #5b6b63; }
+main .section.prompt.done p { background: #0f3a2a; border-color: var(--check-green); color: #5ee6a8; }
 main .section.prompt.done p::after { content: ' · Copied'; font-weight: 600; }
+main .section.prompt.done pre code { color: #b9d8cb; }
 
-/* copied buttons turn green too when the prompt is done */
-main .section.prompt.done .copy-button { border-color: var(--check-green); color: var(--check-green); }
-main .section.prompt.done .copy-button:hover,
-main .section.prompt.done .copy-button:focus-visible { background: var(--check-green); color: #fff; }
-main .section.prompt.done .copy-button.copied { background: var(--check-green); color: #fff; }
-
-/* check badge (sits in the label bar, right side) */
-.done-badge { display: none; position: absolute; top: 5px; right: 12px; width: 24px; height: 24px; padding: 3px; border: 0; border-radius: 50%; background: var(--check-green); color: #fff; cursor: pointer; line-height: 0; box-shadow: 0 0 0 0 rgb(18 128 92 / 45%); }
+/* check badge */
+.done-badge {
+  display: none; position: absolute; top: 14px; right: 16px; width: 26px; height: 26px; padding: 4px;
+  border: 0; border-radius: 50%; background: var(--check-green); color: #06281c; cursor: pointer; line-height: 0;
+}
 .done-badge svg { width: 100%; height: 100%; }
 main .section.prompt.done .done-badge { display: block; }
-.done-badge:hover, .done-badge:focus-visible { background: #0e6a4d; }
+.done-badge:hover, .done-badge:focus-visible { background: #6df0b6; }
 
-/* pop-out animation when first copied */
+/* when done, the Copy button moves under the badge */
+main .section.prompt.done .copy-button { top: 48px; }
 .done-badge.pop { animation: badge-pop .55s cubic-bezier(.34, 1.56, .64, 1), badge-ring .8s ease-out; }
 
 @keyframes badge-pop {
@@ -421,11 +456,29 @@ main .section.prompt.done .done-badge { display: block; }
 }
 
 @keyframes badge-ring {
-  0% { box-shadow: 0 0 0 0 rgb(18 128 92 / 55%); }
-  100% { box-shadow: 0 0 0 16px rgb(18 128 92 / 0%); }
+  0% { box-shadow: 0 0 0 0 rgb(47 209 139 / 65%); }
+  100% { box-shadow: 0 0 0 18px rgb(47 209 139 / 0%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .done-badge.pop { animation: none; }
   main .section.prompt > div, main .section.prompt p, main .section.prompt pre code { transition: none; }
 }
+
+/* ---- notes + checkpoints ---- */
+main .section.note p { font-size: 13px; color: var(--muted-color); margin: 4px 0; }
+main .section.checkpoint > div {
+  background: rgb(47 209 139 / 10%); border: 1px solid rgb(47 209 139 / 30%); border-left: 5px solid var(--check-green);
+  border-radius: 12px; padding: 12px 18px; margin: 12px auto;
+}
+
+main .section.checkpoint p { margin: 0; font-size: 14px; color: #d7f5e7; }
+main .section.checkpoint strong { color: var(--check-green); }
+
+main ul { padding-left: 24px; }
+main li { color: #dcdcdc; margin-bottom: 6px; }
+
+/* ---- footer ---- */
+footer { background: var(--background-color); color: var(--muted-color); border-top: 1px solid var(--line); font-size: 13px; }
+footer .footer > div { max-width: 860px; }
+footer p { color: var(--muted-color); }
