@@ -1,3 +1,4 @@
+import decorateCopyButtons from './copy-prompts.js';
 import {
   loadHeader,
   loadFooter,
