@@ -109,10 +109,55 @@ function decorateCopyButtons(main) {
   });
 }
 
+
+/**
+ * Click-to-copy for the lab password: the paragraph under the "Lab Password" heading.
+ */
+function decoratePasswords(main) {
+  if (!document.getElementById('lab-password-style')) {
+    const style = document.createElement('style');
+    style.id = 'lab-password-style';
+    style.textContent = `
+      code.lab-password { position: relative; display: inline-block; padding: 8px 16px; border: 1px dashed #e8483a; border-radius: 10px; background: #fdecea; color: #c4291c; font: 700 18px/1.2 'Source Code Pro', Menlo, Consolas, monospace; cursor: pointer; user-select: all; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+      code.lab-password:hover, code.lab-password:focus-visible { background: #fbd9d5; outline: none; }
+      code.lab-password::after { content: 'Click to copy'; margin-left: 12px; font: 600 12px/1 'Adobe Clean', 'Source Sans 3', arial, sans-serif; color: #6e6e6e; }
+      code.lab-password.copied { background: #eef8f3; border: 1px solid #12805c; color: #12805c; }
+      code.lab-password.copied::after { content: 'Copied \u2713'; color: #12805c; }
+    `;
+    document.head.append(style);
+  }
+  main.querySelectorAll('h2').forEach((h) => {
+    if (h.textContent.trim().toLowerCase() !== 'lab password') return;
+    const p = h.nextElementSibling;
+    if (!p || p.tagName !== 'P' || p.querySelector('code.lab-password')) return;
+    const value = p.textContent.trim();
+    if (!value) return;
+    const el = document.createElement('code');
+    el.className = 'lab-password';
+    el.textContent = value;
+    el.setAttribute('role', 'button');
+    el.setAttribute('tabindex', '0');
+    el.setAttribute('title', 'Click to copy');
+    const copy = async () => {
+      await copyText(value);
+      el.classList.add('copied');
+      setTimeout(() => el.classList.remove('copied'), 2000);
+    };
+    el.addEventListener('click', copy);
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copy(); }
+    });
+    p.replaceChildren(el);
+  });
+}
+
 function start() {
   const run = () => {
     const main = document.querySelector('main');
-    if (main) decorateCopyButtons(main);
+    if (main) {
+      decorateCopyButtons(main);
+      decoratePasswords(main);
+    }
   };
 
   run();
