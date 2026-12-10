@@ -86,7 +86,14 @@ function build() {
 
   const top = document.createElement('div');
   top.className = 'lab-sidebar-top';
-  top.innerHTML = '<a class="lab-brand" href="/overview">Adobe</a><span class="lab-title">CX Coworker Hands-On Lab</span>';
+  const brand = document.createElement('a');
+  brand.className = 'lab-brand';
+  brand.href = '/overview';
+  brand.textContent = 'Adobe';
+  const title = document.createElement('span');
+  title.className = 'lab-title';
+  title.textContent = 'CX Coworker Hands-On Lab';
+  top.append(brand, title);
 
   const toggle = document.createElement('button');
   toggle.type = 'button';
