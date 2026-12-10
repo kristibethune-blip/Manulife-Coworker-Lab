@@ -483,3 +483,10 @@ footer { background: var(--background-color); color: var(--muted-color); border-
 footer .footer > div { max-width: 860px; }
 footer p { color: var(--muted-color); }
 
+/* ---- Sections 2 and 3: nav links, h4, lists, 3-column table ---- */
+header nav .nav-sections a:any-link { color: #333; font-size: 16px; font-weight: 600; }
+header nav .nav-sections a:hover { color: var(--adobe-red); text-decoration: none; }
+main h4 { font-family: var(--heading-font-family); font-size: 16px; font-weight: 800; color: #000; margin: 20px 0 6px; }
+main ol { padding-left: 24px; }
+main .columns.prompt-table.three > div { grid-template-columns: 1fr 1fr 1fr; }
+main .columns.prompt-table code, main .section p code { font-size: 14px; background: #f0f0f3; border-radius: 4px; padding: 1px 6px; }
