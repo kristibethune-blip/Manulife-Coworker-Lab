@@ -1,9 +1,9 @@
 /**
- * Adds a "Copy" button to every prompt box (<pre><code>).
- * After a prompt is copied, its section is marked complete (green + animated check badge).
- * Completion is remembered in the browser (localStorage) so it survives a page refresh.
- * Click the green check badge to un-mark a prompt.
- * @param {Element} main
+ * Lab guide prompt boxes: adds a "Copy" button to every prompt (<pre><code>).
+ * After a prompt is copied, its box turns green with a check badge. The state is
+ * remembered per page in the browser. Click the badge to un-mark a prompt.
+ *
+ * Self-starting: load this file from head.html. No changes to scripts.js are needed.
  */
 const STORAGE_KEY = `lab-prompts-done:${window.location.pathname}`;
 
@@ -19,7 +19,7 @@ function saveDone(done) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
   } catch (e) {
-    // storage unavailable (private mode) - the visual state still works for this visit
+    // storage unavailable - the visual state still works for this visit
   }
 }
 
@@ -36,16 +36,18 @@ async function copyText(text) {
   }
 }
 
-export default function decorateCopyButtons(main) {
+function decorateCopyButtons(main) {
   const done = loadDone();
+  const pres = [...main.querySelectorAll('pre')];
 
-  main.querySelectorAll('pre').forEach((pre, index) => {
+  pres.forEach((pre, index) => {
     if (pre.querySelector('.copy-button')) return;
-    const code = pre.querySelector('code') || pre;
-    const section = pre.closest('.section');
-    const box = section ? section.firstElementChild : pre.parentElement;
+    const section = pre.closest('.section.prompt');
+    if (!section) return; // sections are not decorated yet; the observer will retry
 
-    // check badge (hidden until the prompt is copied)
+    const code = pre.querySelector('code') || pre;
+    const box = section.firstElementChild;
+
     const badge = document.createElement('button');
     badge.type = 'button';
     badge.className = 'done-badge';
@@ -62,11 +64,10 @@ export default function decorateCopyButtons(main) {
     pre.append(button);
 
     const setDone = (isDone, animate) => {
-      if (section) section.classList.toggle('done', isDone);
+      section.classList.toggle('done', isDone);
       badge.classList.remove('pop');
       if (isDone && animate) {
-        // restart the animation
-        void badge.offsetWidth;
+        void badge.offsetWidth; // restart the animation
         badge.classList.add('pop');
       }
       if (isDone) done.add(index); else done.delete(index);
@@ -95,3 +96,29 @@ export default function decorateCopyButtons(main) {
     }
   });
 }
+
+function start() {
+  const run = () => {
+    const main = document.querySelector('main');
+    if (main) decorateCopyButtons(main);
+  };
+
+  run();
+
+  // The page builds its sections after load, so keep watching for new prompt boxes.
+  let timer;
+  const observer = new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(run, 100);
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(() => observer.disconnect(), 15000);
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', start);
+} else {
+  start();
+}
+
+export default decorateCopyButtons;
