@@ -490,3 +490,41 @@ main h4 { font-family: var(--heading-font-family); font-size: 16px; font-weight:
 main ol { padding-left: 24px; }
 main .columns.prompt-table.three > div { grid-template-columns: 1fr 1fr 1fr; }
 main .columns.prompt-table code, main .section p code { font-size: 14px; background: #f0f0f3; border-radius: 4px; padding: 1px 6px; }
+/* ---- Left-hand lab navigation ---- */
+html { scroll-behavior: smooth; }
+body.has-sidebar header { display: none; }
+
+.lab-sidebar { background: #fff; border-bottom: 1px solid var(--line); font-family: var(--body-font-family); }
+.lab-sidebar-top { display: flex; align-items: center; gap: 12px; padding: 14px 20px; }
+.lab-sidebar .lab-brand:any-link { color: var(--adobe-red); font-weight: 800; font-size: 26px; line-height: 1; text-decoration: none; }
+.lab-sidebar .lab-title { color: #6e6e6e; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.lab-sidebar .lab-toggle { margin-left: auto; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #333; font: 600 13px/1 var(--body-font-family); cursor: pointer; }
+
+.lab-sidebar .lab-list { display: none; margin: 0; padding: 4px 12px 16px; list-style: none; }
+.lab-sidebar.open .lab-list { display: block; }
+.lab-sidebar .lab-list li { margin: 2px 0; }
+.lab-sidebar .lab-list > li > a:any-link { display: block; padding: 9px 12px; border-radius: 10px; color: #333; font-size: 15px; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.lab-sidebar .lab-list > li > a:hover { background: var(--light-color); color: #000; }
+.lab-sidebar .lab-list > li.active > a:any-link { background: var(--chip-bg); color: var(--chip-text); }
+
+.lab-sidebar .lab-sub { margin: 4px 0 8px 14px; padding: 0 0 0 10px; border-left: 2px solid var(--line); list-style: none; }
+.lab-sidebar .lab-sub li { margin: 0; }
+.lab-sidebar .lab-sub a:any-link { display: block; padding: 5px 8px; border-radius: 6px; color: #555; font-size: 13px; font-weight: 500; line-height: 1.35; text-decoration: none; }
+.lab-sidebar .lab-sub a:hover { background: var(--light-color); color: #000; }
+
+@media (width >= 900px) {
+  .lab-sidebar { position: fixed; top: 0; bottom: 0; left: 0; z-index: 10; width: 280px; overflow-y: auto; border-right: 1px solid var(--line); border-bottom: 0; }
+  .lab-sidebar-top { flex-wrap: wrap; align-items: flex-start; padding: 24px 20px 12px; }
+  .lab-sidebar .lab-title { flex-basis: 100%; }
+  .lab-sidebar .lab-toggle { display: none; }
+  .lab-sidebar .lab-list { display: block; padding-top: 8px; }
+  body.has-sidebar main, body.has-sidebar footer { margin-left: 280px; }
+}
+
+@media (width < 900px) {
+  .lab-sidebar { position: sticky; top: 0; z-index: 10; }
+  .lab-sidebar .lab-list { max-height: 70vh; overflow-y: auto; }
+}
+
+/* ---- single-column table (Lab Logins) ---- */
+main .columns.prompt-table.one > div { grid-template-columns: 1fr; }
